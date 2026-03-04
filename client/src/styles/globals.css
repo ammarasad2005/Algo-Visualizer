@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-text-primary font-sans;
+    min-height: 100vh;
+  }
+
+  :root {
+    --color-background: #0f0f23;
+    --color-surface: #1a1a2e;
+    --color-border: #2d2d5e;
+    --color-accent: #4cc9f0;
+    --color-accent-alt: #f72585;
+    --color-success: #4ade80;
+    --color-warning: #fbbf24;
+    --color-error: #ef4444;
+
+    /* Search algorithm colors */
+    --color-search-unvisited: #1a1a2e;
+    --color-search-open: #4cc9f0;
+    --color-search-closed: #7209b7;
+    --color-search-current: #f72585;
+    --color-search-path: #4ade80;
+    --color-search-start: #06d6a0;
+    --color-search-goal: #ffd60a;
+    --color-search-wall: #2d3436;
+    --color-search-frontier: #00b4d8;
+
+    /* GA algorithm colors */
+    --color-ga-gene0: #06d6a0;
+    --color-ga-gene1: #f72585;
+    --color-ga-parentA: #4361ee;
+    --color-ga-parentB: #f77f00;
+    --color-ga-mutated: #ff006e;
+    --color-ga-elite: #ffd60a;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-surface);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-accent);
+  }
+
+  /* Focus styles */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /* KaTeX overrides */
+  .katex {
+    color: var(--color-text-primary, #e0e0ff);
+    font-size: 1em;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-all duration-200;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-background hover:bg-accent/80 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply btn bg-surface border border-border text-text-primary hover:bg-surface-hover active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply btn text-text-secondary hover:text-text-primary hover:bg-surface-hover active:scale-95;
+  }
+
+  .btn-danger {
+    @apply btn bg-error text-white hover:bg-error/80 active:scale-95;
+  }
+
+  .card {
+    @apply bg-surface rounded-xl border border-border p-4;
+  }
+
+  .input {
+    @apply bg-surface border border-border rounded-lg px-3 py-2 text-sm text-text-primary;
+    @apply placeholder-text-secondary focus:outline-none focus:border-accent;
+    @apply transition-colors duration-200;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium;
+  }
+
+  .badge-accent {
+    @apply badge bg-accent/20 text-accent border border-accent/30;
+  }
+
+  .badge-success {
+    @apply badge bg-success/20 text-success border border-success/30;
+  }
+
+  .badge-warning {
+    @apply badge bg-warning/20 text-warning border border-warning/30;
+  }
+
+  .badge-error {
+    @apply badge bg-error/20 text-error border border-error/30;
+  }
+
+  .panel {
+    @apply bg-surface border border-border rounded-xl overflow-hidden;
+  }
+
+  .panel-header {
+    @apply flex items-center justify-between px-4 py-3 border-b border-border;
+  }
+
+  .section-title {
+    @apply text-lg font-semibold text-text-primary;
+  }
+
+  .label {
+    @apply text-xs font-medium text-text-secondary uppercase tracking-wider;
+  }
+
+  /* Visualization canvas container */
+  .viz-canvas-container {
+    @apply relative w-full h-full overflow-hidden rounded-lg bg-background border border-border;
+  }
+
+  /* Algorithm step explanation */
+  .step-explanation {
+    @apply text-sm text-text-secondary leading-relaxed;
+  }
+
+  /* Pseudocode block */
+  .pseudocode {
+    @apply font-mono text-xs leading-6 select-none;
+  }
+
+  .pseudocode-line {
+    @apply px-4 py-0.5 rounded transition-colors duration-200;
+  }
+
+  .pseudocode-line.active {
+    @apply bg-accent/20 text-accent;
+  }
+
+  .pseudocode-line.comment {
+    @apply text-text-secondary;
+  }
+
+  /* Metric value */
+  .metric-value {
+    @apply text-2xl font-bold tabular-nums;
+  }
+
+  .metric-label {
+    @apply text-xs text-text-secondary;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent to-accent-alt bg-clip-text text-transparent;
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 20px rgba(76, 201, 240, 0.3);
+  }
+
+  .glow-alt {
+    box-shadow: 0 0 20px rgba(247, 37, 133, 0.3);
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(45, 45, 94, 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(45, 45, 94, 0.3) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
